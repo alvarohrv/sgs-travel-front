@@ -1,6 +1,9 @@
 # build output
 dist/
 
+# build output
+directivas/
+
 # generated types
 .astro/
 
