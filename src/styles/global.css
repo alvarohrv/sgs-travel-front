@@ -1,0 +1,47 @@
+@import "./mynormalize_ar.css";
+/* Astro soporta @import en archivos CSS, ya que utiliza Vite como herramienta de construcción */
+
+/* =========================================
+    PALETA DE COLORES Y VARIABLES (Dark Blue)
+    ========================================= */
+:root {
+--bg-body: #0a0e17;       /* Fondo principal ultra oscuro */
+--bg-aside: #111625;      /* Fondo aside ligeramente más claro */
+--bg-card: #161b2c;       /* Fondo de elementos/cards */
+--border-color: #232a42;  /* Líneas divisorias suaves */
+
+--text-primary: #f1f5f9;  /* Texto casi blanco */
+--text-secondary: #94a3b8; /* Texto grisáceo para descripciones */
+
+--color-primary: #3b82f6; /* Azul Eléctrico (Acento Principal) */
+--color-primary-hover: #2563eb;
+--color-primary-dim: rgba(59, 130, 246, 0.1); /* Azul muy sutil para fondos */
+
+--shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+--transition: all 0.2s ease-in-out;
+--font-family: 'Inter', sans-serif;
+}
+
+/* =========================================
+    RESET Y ESTILOS BASE
+    ========================================= */
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+body {
+font-family: var(--font-family);
+background-color: var(--bg-body);
+color: var(--text-primary);
+height: 100vh;
+overflow: hidden; /* El scroll se maneja internamente */
+letter-spacing: -0.01em;
+}
+
+a {
+color: inherit;
+transition: var(--transition);
+}
+

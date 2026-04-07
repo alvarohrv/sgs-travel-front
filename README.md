@@ -68,14 +68,36 @@ src
 ├── stores/              ←  Nanostores // Estado Global (Astro <-> React)
 │   ├── auth.ts          # Átomos para login/user (SGS Proyct)
 │   ├── modalStore.ts            # Átomos para controlar la visibilidad de modales
+│   ├── currentPath.ts
+│   # Realmente aun no se ha definido cuales usar o que usar
 │   └── global.ts        # Para componentes en islas diferentes
-│
+│ 
 ├── components/     
 │   │
 │   ├── astro/              <-- Componentes estáticos ASTRO (si es el caso)
 │   │   │
 │   │   ├── Navbar.astro
 │   │   └── Aside.astro
+│   │   └── Layout from 
+│   │   └── Dashboard
+│   │   └── Aside  
+│   │   └── BtnAside from 
+│   │   └── Main from 
+│   │   └── CabeceraMain
+│   │   └── BtnBlueMain
+│   │   └── BtnBlackMain
+│   │   └── CardMainW100
+│   │   └── CardMainTrnsp 
+│   │   └── Layout from 
+│   │   └── DashboardProto
+│   │   └── Aside from 
+│   │   └── BtnAside from 
+│   │   └── Main
+│   │   └── CabeceraMain
+│   │   └── BtnBlueMain
+│   │   └── BtnBlackMain
+│   │   └── CardMainW100
+│   │   └── CardMainTrnsp 
 │   │
 │   └──  /react/      (ISLA)
 │        │
@@ -107,14 +129,15 @@ src
 │                                 # para los fetch (GET/POST/PATCH)
 │  
 ├── pages/
-│   ├── dashboard.astro          ← Página Astro # Punto de entrada único
+│   ├── index.astro          ← Página Astro # Punto de entrada único SPA (dashboard)
+│   ├── login.astro          ← Página Astro # Punto de entrada único del login
 │   └── solicitud/[id].astro     (No implementado de momento)
 │
 ├── layouts/
 │   └── Layout-board.astro       # Skeleton estático (Aside, Nav) y CSS global (<style>).
 │
 ├── styles/
-│   └── global.css                 # Estilos globales (tipografías, resets, variables)
+│   └── global.css                 # Estilos globales (tipografías, resets, variables) (convencion)
 │
 ├── assets/                      ←  
 │   ├── /common             <-- Logo de la empresa, favicons, texturas globales

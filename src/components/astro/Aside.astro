@@ -1,0 +1,135 @@
+---
+import LogoutBtn from './Logout.astro';
+---
+    
+  <aside class="contAside" id="idContAside">
+    <div class="contnamesoft_aside">
+    </div>
+    <div class="contuser_aside">
+      <div class="png_user"></div>
+      <div class="minimenu_user">
+        <div class="rol_minimenu"> Administrador </div>
+        <div class="options_minimenu">
+          <div class="icon config-icon" title="Configuración"></div>
+          <LogoutBtn/>             
+        </div>
+      </div>
+    </div>
+    <nav class="contmenu_aside">
+      <slot/>
+    </nav>
+  </aside>  
+
+
+  <style>
+
+  /* =========================================
+      ASIDE (Panel Lateral)
+      ========================================= */
+  .contAside {
+    background-color: var(--bg-aside);
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem 1rem;
+  }
+
+  /* Nombre del Software / Logo */
+  .contnamesoft_aside {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    text-align: center;
+    margin-bottom: 2.5rem;
+    letter-spacing: -0.02em;
+  }
+  .contnamesoft_aside::after {
+    content: 'SGS System'; /* Texto de ejemplo */
+  }
+
+  /* Sección Usuario */
+  .contuser_aside {
+    background-color: var(--bg-card);
+    border-radius: 12px;
+    padding: 1rem;
+    border: 1px solid var(--border-color);
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .png_user {
+    width: 48px;
+    height: 48px;
+    background-color: var(--border-color); /* Placeholder color */
+    border-radius: 50%;
+    background-image: url('https://cdn-icons-png.flaticon.com/512/3135/3135715.png'); /* Imagen temporal */
+    background-size: cover;
+    border: 2px solid var(--color-primary);
+  }
+
+  .minimenu_user {
+    flex: 1;
+  }
+
+  .rol_minimenu {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.25rem;
+  }
+
+  .options_minimenu {
+    display: flex;
+    gap: 0.75rem;
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+  }
+
+  .icon {
+    cursor: pointer;
+    transition: var(--transition);
+  }
+
+  .icon:hover {
+    color: var(--color-primary);
+    transform: translateY(-1px);
+  }
+
+  /* Placeholders para Iconos (Simulación) */
+  .config-icon::before { content: '⚙️'; font-size: 1rem; }
+
+
+  /* Menú de Navegación */
+  .contmenu_aside {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  /* Placeholders Iconos Menú */
+  .home-icon::before { content: '🏠'; }
+  .inventory-icon::before { content: '✈️'; }
+
+  /* =========================================
+      RESPONSIVE (Básico)
+      ========================================= */
+  @media (max-width: 768px) {
+    
+    .contAside {
+      position: fixed;
+      left: -260px; /* Oculto */
+      top: 0;
+      height: 100vh;
+      z-index: 100;
+      transition: var(--transition);
+    }
+    
+    .contAside.open {
+      left: 0;
+    }
+
+  }
+
+</style>

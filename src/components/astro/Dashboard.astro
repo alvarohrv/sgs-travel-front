@@ -1,0 +1,38 @@
+  ---
+
+  ---
+  <style>
+    /* =========================================
+        ESTRUCTURA PRINCIPAL (Grid)
+        ========================================= */
+    .contMainAndAside {
+      display: grid;
+      grid-template-columns: 260px 1fr; /* Ancho fijo aside, resto main */
+      height: 100vh;
+    }
+
+    /* =========================================
+        RESPONSIVE (Básico)
+        ========================================= */
+    @media (max-width: 768px) {
+      .contMainAndAside {
+        grid-template-columns: 1fr; /* Una columna */
+      }
+    }
+
+  </style>
+
+    <div class="contMainAndAside">
+      <slot />
+    </div>
+
+    <script is:inline>
+        const burger = document.getElementById('btn-burger');
+        const aside = document.getElementById('idContAside');
+
+        if (burger && aside) {
+            burger.addEventListener('click', () => {
+                aside.classList.toggle('open');
+            });
+        }
+    </script>

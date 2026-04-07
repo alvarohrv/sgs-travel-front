@@ -1,0 +1,105 @@
+---
+import Layout from "../layouts/Layout.astro";
+import NAVIGATION_ITEMS from '../utils/navigation';
+
+---
+<script define:vars={{ NAVIGATION_ITEMS }}>
+  // Ahora NAVIGATION_ITEMS está disponible automáticamente aquí
+  const items = NAVIGATION_ITEMS;
+
+  console.log('Ruta :', window.location.pathname);
+  let currentPath = window.location.pathname;
+  if (items.some(item => item.href === currentPath)) {
+      window.location.replace('/'); // Redirige a la raíz (dashboard) si la ruta es válida
+  }
+</script>
+
+<Layout>
+  <main class="errorShell" id="id-errorShell">
+    <section class="errorCard" aria-labelledby="error-title">
+      <p class="statusCode">404</p>
+      <h1 id="error-title">Ruta no encontrada</h1>
+      <p class="errorText">
+        La pagina que intentas abrir no existe o fue movida. Regresa al dashboard
+        principal para continuar tu flujo de gestion.
+      </p>
+
+      <div class="actions">
+        <a class="btnPrimary" href="/">Volver al Dashboard</a>
+      </div>
+    </section>
+  </main>
+</Layout>
+
+<style>
+  .errorShell {
+    min-height: 100vh;
+    display: none;
+    place-items: center;
+    padding: 2rem;
+    background-image:
+      radial-gradient(at 10% 10%, rgba(59, 130, 246, 0.08) 0px, transparent 45%),
+      radial-gradient(at 90% 90%, rgba(17, 22, 37, 0.35) 0px, transparent 55%);
+  }
+
+  .errorCard {
+    width: min(680px, 100%);
+    background-color: var(--bg-card, #0f172a);
+    border: 1px solid var(--border-color, #1f2937);
+    border-radius: 14px;
+    padding: 2.2rem;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+  }
+
+  .statusCode {
+    margin: 0;
+    font-size: clamp(4rem, 10vw, 6rem);
+    line-height: 1;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--color-primary, #3b82f6);
+  }
+
+  h1 {
+    margin: 0.5rem 0 0;
+    font-size: clamp(1.4rem, 2vw, 2rem);
+    color: var(--text-primary, #e5e7eb);
+  }
+
+  .errorText {
+    margin: 0.9rem 0 0;
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--text-secondary, #9ca3af);
+  }
+
+  .actions {
+    margin-top: 1.5rem;
+  }
+
+  .btnPrimary {
+    display: inline-block;
+    text-decoration: none;
+    border-radius: 8px;
+    padding: 0.8rem 1.2rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #fff;
+    background-color: var(--color-primary, #3b82f6);
+    border: 1px solid transparent;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  }
+
+  .btnPrimary:hover {
+    transform: translateY(-1px);
+    background-color: var(--color-primary-hover, #2563eb);
+    box-shadow: 0 8px 20px rgba(59, 130, 246, 0.35);
+  }
+</style>
+
+<script>
+      console.log('Ruta no válida, permaneciendo en 404');
+      let nodo_main = document.getElementById('id-errorShell');
+      nodo_main.style.display = 'grid';
+</script>
+

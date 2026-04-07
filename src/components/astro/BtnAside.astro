@@ -1,0 +1,98 @@
+---
+
+const { name, href } = Astro.props;
+if (!name || !href) {
+    throw new Error("El componente BtnAside requiere las propiedades 'name' y 'href'");
+}
+
+---
+<style>
+
+    .itemmenu {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.85rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: var(--transition);
+    }
+
+    .itemmenu:hover {
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+    }
+
+    /* Ítem Activo */
+    .itemmenu.active {
+      background-color: var(--color-primary-dim);
+      color: var(--color-primary);
+      font-weight: 600;
+    }
+
+    /* .itemmenu.active {
+    background-color: #2563eb;
+    border-radius: 8px;
+  } */
+  .itemmenu.active .name_item {
+    color: white;
+    font-weight: bold;
+  }
+
+</style>
+
+<a href={href} class="nav-link">
+    <div class="itemmenu">
+        <div class="icon inventory-icon"></div>
+        <div class="contname_item">
+            <p class="name_item">{name}</p>
+        </div>
+    </div>
+</a>
+
+<script>
+  // Manejar navegación SPA
+const links = document.querySelectorAll('.nav-link');
+
+links.forEach(link => {
+    link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const href = link.getAttribute('href');
+        
+        window.history.pushState({}, '', href);
+        setActiveLink();
+        
+        console.log('(cambio interno) Ruta cambiada a:', window.location.pathname);
+        window.dispatchEvent(new CustomEvent('navigate', { 
+            detail: { path: href } 
+        }));
+    });
+});
+  
+  function setActiveLink() {
+    const currentPath = window.location.pathname;
+    
+    links.forEach(link => {
+      const linkPath = link.getAttribute('href');
+      const itemmenu = link.querySelector('.itemmenu');
+      
+      if (currentPath === linkPath) {
+        itemmenu.classList.add('active');
+      } else {
+        itemmenu.classList.remove('active');
+      }
+    });
+  }
+  
+  //Si el usuario navega usando el botón de atrás/adelante del navegador, actualizamos el estado activo correspondiente:
+  window.addEventListener('popstate', () => {
+		console.log('(atrás/adelante) Ruta cambiada a:', window.location.pathname);
+		window.dispatchEvent(new CustomEvent('navigate', { 
+		    	detail: { path: window.location.pathname } 
+		    }));
+		 setActiveLink(); // Actualiza el estado activo del componente)
+  });
+
+</script>

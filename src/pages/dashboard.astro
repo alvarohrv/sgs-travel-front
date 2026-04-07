@@ -1,0 +1,38 @@
+---
+// import Welcome from  '../components/Welcome.astro';
+import NAV_ITEMS from '../utils/navigation';
+
+import Layout from '../layouts/Layout.astro';
+import DashboardComp from '../components/astro/Dashboard.astro';
+
+import Aside from '../components/astro/Aside.astro';
+ import BtnAside from '../components/astro/BtnAside.astro';
+import Main from '../components/astro/Main.astro';
+  import CabeceraMain from '../components/astro/CabeceraMain.astro';
+  import BtnBlueMain from '../components/astro/BtnBlueMain.astro';
+  import BtnBlackMain from '../components/astro/BtnBlackMain.astro';
+  import CardMainW100 from '../components/astro/CardMainW100.astro';
+  import CardMainTrnsp from '../components/astro/CardMainTrnsp.astro';
+
+---
+
+<Layout>
+	<!-- <Welcome /> -->
+	 <DashboardComp>
+		<Aside>
+			{NAV_ITEMS.map((item) => (
+				<BtnAside name={item.name} href={item.href} />
+			))}
+	 	</Aside>
+		<Main>
+			<CabeceraMain slot="cabecera" />
+			<!-- <CardMainW100 /> -->
+			<div style="display: flex; gap: 1rem;">
+			<BtnBlueMain/>
+			<BtnBlackMain/>
+			</div>
+			<CardMainTrnsp/>
+		</Main>
+	 </DashboardComp>
+</Layout>
+

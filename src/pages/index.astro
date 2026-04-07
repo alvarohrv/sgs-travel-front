@@ -1,11 +1,51 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
+import LoginComp from '../components/astro/Login.astro';
+import { loginService } from '../services/auth.service';
+import { handleLogin } from '../services/login.handler';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+export const prerender = false; // No se prerenderiza para manejar la lógica de autenticación en el servidor
+
+//  Verificar si ya hay sesiónn en el servidor antes de renderizar la página
+const token = Astro.cookies.get('sgs_token');
+if (token) {
+    return Astro.redirect('/dashboard');
+}
+
+// console.log('Astro.request.method:', Astro.request.method); // Debug: Verificar el método de la solicitud
+// console.log('Astro.request.headers:', Astro.request.headers); // Debug: Verificar los encabezados de la solicitud
+// console.log('Astro.request.body:', Astro.request.body); // Debug: Verificar el cuerpo de la solicitud (si es posible)
+// console.log('Astro.cookies:', Astro.cookies); // Debug: Verificar las cookies disponibles
+// console.log('loginService:', loginService); // Debug: Verificar que el servicio de login esté disponible
+
+// Se envia esos objetos 'Astro' porque solo existen en el contexto de la función de manejo de la solicitud en Astro
+const result = await handleLogin(
+    Astro.request,
+    Astro.cookies,
+    Astro.redirect,
+    loginService
+);
+
+if (result?.redirect) {
+    return Astro.redirect(result.redirect); // Redirige al dashboard si el login fue exitoso 
+}
+let errorMessage = result?.errorMessage ?? '';
+
 ---
 
 <Layout>
-	<Welcome />
+		<main class="main-login">
+            <LoginComp errorMessage={errorMessage} />
+		</main>
 </Layout>
+
+<style>
+    .main-login{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        width: 100%;
+    }
+</style>
+

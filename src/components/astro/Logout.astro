@@ -1,0 +1,61 @@
+---
+// Logout.astro
+---
+<!-- No se usa un <a> porque las anclas por defecto intentan navegar a una URL, y genera peticiones GET -->
+<button id="logout-btn" title="Cerrar Sesión" class="logout-trigger">
+  <div class="icon exit-icon"></div>
+</button>
+
+<script>
+  const btn = document.querySelector('#logout-btn');
+
+  btn?.addEventListener('click', async () => {
+    // Confirmación opcional para el usuario
+    if (!confirm('¿Estás seguro de que deseas cerrar sesión?')) return;
+
+    try {
+      const response = await fetch('/api/auth/logout', { method: 'POST' });
+
+      if (response.ok) { //propiedades nativas que el navegador le asigna automáticamente a cualquier respuesta HTTP.
+        // Limpiar cualquier estado local (NanoStores, LocalStorage) si existiera
+        localStorage.clear(); 
+        //.. Aquí NanoStores podrías resetear tus stores, por ejemplo: $auth.set(null);
+
+        // Debug: Verificar la respuesta del servidor
+        const data = await response.json();
+        console.log('Mensaje de la API:', data.message);
+        if (data.debugInfo) {
+          console.info('Info de depuración:', data.debugInfo);
+        }
+        
+        // Redirección total para resetear el estado de la App
+        window.location.replace('/');
+      }
+    } catch (error) {
+      console.error('Error al cerrar sesión:', error);
+    }
+  });
+</script>
+
+<style>
+  .logout-trigger {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: center;
+  }
+  .exit-icon::before { content: '🚪'; font-size: 1rem; }
+    .icon {
+    cursor: pointer;
+    transition: var(--transition);
+  }
+
+  .icon:hover {
+    color: var(--color-primary);
+    transform: translateY(-1px);
+  }
+  
+
+</style>

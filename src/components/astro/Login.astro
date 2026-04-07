@@ -1,0 +1,200 @@
+---
+// Login.astro
+const { errorMessage = '' } = Astro.props;
+---
+
+<div class="contDiv_Login02">
+    <form method="POST" class="form-box animated slow wobble ">
+        <h1 class="form-title">SignIn</h1>
+        <input type="text" name="username" placeholder="Username" required autofocus>
+        <input type="password" name="password" placeholder="Password" required>
+        {errorMessage && <p class="error-text">{errorMessage}</p>}
+        <button type="submit">
+            Login
+        </button>
+    </form>
+</div>
+
+<style>
+
+.contDiv_Login02{
+    margin: 0;
+    padding: 0;
+    font-family: sans-serif;
+    /* background: #2f3542; */
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    /* overflow: hidden; */
+}
+
+.form-box {
+    width: 300px;
+    padding: 40px;
+    background: #191919;
+    text-align: center;
+}
+
+.form-title {
+    color: #fff;
+    text-transform: uppercase;
+    font-weight: 500;
+}
+
+.form-box input[type="text"], .form-box input[type="password"], .form-box button[type="submit"] {
+    border: 0;
+    background: none;
+    display: block;
+    margin: 20px auto;
+    text-align: center;
+    border: 2px solid #3742fa;
+    padding: 14px 10px;
+    width: 200px;
+    outline: none;
+    color: white;
+    border-radius: 24px;
+    transition: 0.4s;
+}
+
+.form-box input[type="text"]:focus, .form-box input[type="password"]:focus {
+    width: 230px;
+    border-color: #ffffff;
+}
+
+.form-box button[type="submit"] {
+    border: 0;
+    background: #5352ed;
+    display: block;
+    margin: 20px auto;
+    text-align: center;
+    border: 2px solid #3742fa;
+    padding: 14px 40px;
+    outline: none;
+    color: white;
+    border-radius: 24px;
+    transition: 0.4s;
+    cursor: pointer;
+}
+
+.form-box button[type="submit"]:hover {
+    background: none;
+}
+
+	/*EFECTO DE MOVIMIENTO HACIA LOS LADOS*/
+	/*tomado del codigo css desminificado de animate.css*/
+	/*herramienta usada unminify.com*/
+
+.animated {
+    -webkit-animation-duration: 1s;
+    -webkit-animation-fill-mode: both;
+    animation-duration: 1s;
+    animation-fill-mode: both;
+}
+
+.animated.slow {
+    -webkit-animation-duration: 2s;
+    animation-duration: 2s;
+}
+
+
+/*@-webkit-keyframes wobble {
+    0% {
+        -webkit-transform: translateZ(0);
+        transform: translateZ(0);
+    }
+    15% {
+        -webkit-transform: translate3d(-25%, 0, 0) rotate(-5deg);
+        transform: translate3d(-25%, 0, 0) rotate(-5deg);
+    }
+    30% {
+        -webkit-transform: translate3d(20%, 0, 0) rotate(3deg);
+        transform: translate3d(20%, 0, 0) rotate(3deg);
+    }
+    45% {
+        -webkit-transform: translate3d(-15%, 0, 0) rotate(-3deg);
+        transform: translate3d(-15%, 0, 0) rotate(-3deg);
+    }
+    60% {
+        -webkit-transform: translate3d(10%, 0, 0) rotate(2deg);
+        transform: translate3d(10%, 0, 0) rotate(2deg);
+    }
+    75% {
+        -webkit-transform: translate3d(-5%, 0, 0) rotate(-1deg);
+        transform: translate3d(-5%, 0, 0) rotate(-1deg);
+    }
+    to {
+        -webkit-transform: translateZ(0);
+        transform: translateZ(0);
+    }
+}*/
+@keyframes wobble {
+    0% {
+        -webkit-transform: translateZ(0);
+        transform: translateZ(0);
+    }
+    15% {
+        -webkit-transform: translate3d(-25%, 0, 0) rotate(-5deg);
+        transform: translate3d(-25%, 0, 0) rotate(-5deg);
+    }
+    30% {
+        -webkit-transform: translate3d(20%, 0, 0) rotate(3deg);
+        transform: translate3d(20%, 0, 0) rotate(3deg);
+    }
+    45% {
+        -webkit-transform: translate3d(-15%, 0, 0) rotate(-3deg);
+        transform: translate3d(-15%, 0, 0) rotate(-3deg);
+    }
+    60% {
+        -webkit-transform: translate3d(10%, 0, 0) rotate(2deg);
+        transform: translate3d(10%, 0, 0) rotate(2deg);
+    }
+    75% {
+        -webkit-transform: translate3d(-5%, 0, 0) rotate(-1deg);
+        transform: translate3d(-5%, 0, 0) rotate(-1deg);
+    }
+    to {
+        -webkit-transform: translateZ(0);
+        transform: translateZ(0);
+    }
+}
+.wobble {
+    -webkit-animation-name: wobble;
+    animation-name: wobble;
+}
+
+</style>
+
+<script>
+  // 💡 Sincronización opcional con Nanostores en el cliente
+  import { $auth } from '../../stores/auth.store';
+  // Si hay una cookie de usuario, hidratamos el store al cargar
+  const userCookie = document.cookie.split('; ').find(row => row.startsWith('sgs_user='));
+  if (userCookie) {
+     const userData = JSON.parse(decodeURIComponent(userCookie.split('=')[1]));
+      $auth.setKey('data', { ...$auth.get().data, user: userData });
+     $auth.setKey('isAuthenticated', true);
+  }
+</script>
+
+<!-- export interface AuthState {
+  data: {
+    token: string | null;
+    user: User | null;
+  },
+  isAuthenticated: boolean;
+}
+
+
+export const $auth = map<AuthState>({
+  data: {
+    token: null,
+    user: null,
+  },
+  isAuthenticated: false,
+}); -->
+
+
+
+
